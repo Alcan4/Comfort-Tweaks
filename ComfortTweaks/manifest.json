@@ -1,0 +1,9 @@
+{
+    "name": "ComfortTweaks",
+    "version_number": "3.4.1",
+    "website_url": "https://valheim.hexium.gg/mods/Smoothbrain/ComfortTweaks",
+	"description": "Everything your comfortable heart requires",
+    "dependencies": [
+        "denikson-BepInExPack_Valheim-5.4.2333"
+		]
+}

@@ -1,0 +1,11 @@
+bin
+obj*
+/packages
+*.sln.DotSettings.user
+.idea
+.vs
+_backup-*/
+*.bak
+
+*.zip
+*.lnk

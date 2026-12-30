@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+
+    <Target Name="ILRepacker"
+            AfterTargets="Build">
+
+        <ItemGroup>
+            <InputAssemblies Include="$(TargetPath)" />
+
+            <InputAssemblies Include="$(OutputPath)\libs\ServerSync.dll" />
+            <InputAssemblies Include="$(OutputPath)\libs\ItemManager.dll" />
+            <InputAssemblies Include="$(OutputPath)\libs\AnimationSpeedManager.dll" />
+            <InputAssemblies Include="$(OutputPath)\libs\JewelcraftingAPI.dll" />
+            <InputAssemblies Include="$(OutputPath)\libs\GroupsAPI.dll" />
+            <InputAssemblies Include="$(OutputPath)\libs\LocalizationManager.dll" />
+
+            <InputAssemblies Include="$(OutputPath)\YamlDotNet.dll" />
+        </ItemGroup>
+
+        <ILRepack
+                Parallel="true"
+                DebugInfo="true"
+                Internalize="true"
+                InputAssemblies="@(InputAssemblies)"
+                OutputFile="$(TargetPath)"
+                TargetKind="SameAsPrimaryAssembly"
+                LibraryPath="$(OutputPath)"
+                RepackDropAttribute="RepackDropAttribute" />
+
+    </Target>
+
+</Project>

@@ -1,0 +1,502 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<Project ToolsVersion="15.0"
+         xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+
+    <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props"
+            Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+
+
+    <!-- ========================================================= -->
+    <!-- Project settings                                          -->
+    <!-- ========================================================= -->
+
+    <PropertyGroup>
+        <Configuration Condition="'$(Configuration)' == ''">Debug</Configuration>
+        <Platform Condition="'$(Platform)' == ''">AnyCPU</Platform>
+
+        <ProjectGuid>{AB196E42-67F0-4457-817E-A263453FAF27}</ProjectGuid>
+
+        <OutputType>Library</OutputType>
+        <RootNamespace>ComfortTweaks</RootNamespace>
+        <AssemblyName>ComfortTweaks</AssemblyName>
+
+        <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+
+        <Deterministic>true</Deterministic>
+        <LangVersion>latest</LangVersion>
+        <Nullable>enable</Nullable>
+        <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+
+        <NoWarn>MSB3277</NoWarn>
+    </PropertyGroup>
+
+
+    <!-- ========================================================= -->
+    <!-- Debug                                                     -->
+    <!-- ========================================================= -->
+
+    <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|AnyCPU'">
+        <DebugSymbols>true</DebugSymbols>
+        <DebugType>full</DebugType>
+
+        <Optimize>false</Optimize>
+
+        <OutputPath>bin\Debug\</OutputPath>
+        <DefineConstants>DEBUG;TRACE</DefineConstants>
+
+        <WarningLevel>4</WarningLevel>
+    </PropertyGroup>
+
+
+    <!-- ========================================================= -->
+    <!-- Release                                                   -->
+    <!-- ========================================================= -->
+
+    <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|AnyCPU'">
+        <DebugSymbols>true</DebugSymbols>
+        <DebugType>full</DebugType>
+
+        <Optimize>true</Optimize>
+
+        <OutputPath>bin\Release\</OutputPath>
+        <DefineConstants>TRACE</DefineConstants>
+
+        <WarningLevel>2</WarningLevel>
+    </PropertyGroup>
+
+
+    <!-- ========================================================= -->
+    <!-- Valheim path detection                                    -->
+    <!-- ========================================================= -->
+
+    <Choose>
+
+        <!-- Linux / macOS -->
+        <When Condition="($(OS) == 'Unix' OR $(OS) == 'OSX') AND $(GamePath) == ''">
+            <PropertyGroup>
+
+                <GamePath Condition="!Exists('$(GamePath)')">$(HOME)/.steam/steam/steamapps/common/Valheim</GamePath>
+
+                <GamePath Condition="!Exists('$(GamePath)')">$(HOME)/Library/Application Support/Steam/steamapps/common/Valheim/Contents/MacOS</GamePath>
+
+            </PropertyGroup>
+        </When>
+
+
+        <!-- Windows -->
+        <When Condition="$(OS) == 'Windows_NT' AND $(GamePath) == ''">
+            <PropertyGroup>
+
+                <!-- Custom Steam library -->
+                <GamePath Condition="!Exists('$(GamePath)')">D:\SteamLibrary\steamapps\common\Valheim</GamePath>
+
+                <!-- Steam installation from registry -->
+                <_SteamLibraryPath>$([MSBuild]::GetRegistryValueFromView('HKEY_CURRENT_USER\SOFTWARE\Valve\Steam', 'SteamPath', null, RegistryView.Registry32))</_SteamLibraryPath>
+
+                <GamePath Condition="!Exists('$(GamePath)') AND '$(_SteamLibraryPath)' != ''">$(_SteamLibraryPath)\steamapps\common\Valheim</GamePath>
+
+                <!-- Standard Steam locations -->
+                <GamePath Condition="!Exists('$(GamePath)')">C:\Program Files\Steam\steamapps\common\Valheim</GamePath>
+
+                <GamePath Condition="!Exists('$(GamePath)')">C:\Program Files (x86)\Steam\steamapps\common\Valheim</GamePath>
+
+            </PropertyGroup>
+        </When>
+
+    </Choose>
+
+
+    <!-- ========================================================= -->
+    <!-- References                                                -->
+    <!-- ========================================================= -->
+
+    <ItemGroup>
+
+        <Reference Include="0Harmony">
+            <HintPath>$(GamePath)\BepInEx\core\0Harmony.dll</HintPath>
+            <SpecificVersion>false</SpecificVersion>
+        </Reference>
+
+        <Reference Include="AnimationSpeedManager">
+            <HintPath>..\..\Dependencies\libs\AnimationSpeedManager.dll</HintPath>
+        </Reference>
+
+        <Reference Include="assembly_guiutils">
+            <HintPath>..\..\Dependencies\publicized_assemblies\assembly_guiutils_publicized.dll</HintPath>
+        </Reference>
+
+        <Reference Include="assembly_utils">
+            <HintPath>..\..\Dependencies\publicized_assemblies\assembly_utils_publicized.dll</HintPath>
+        </Reference>
+
+        <Reference Include="assembly_valheim">
+            <HintPath>..\..\Dependencies\publicized_assemblies\assembly_valheim_publicized.dll</HintPath>
+        </Reference>
+
+        <Reference Include="BepInEx">
+            <HintPath>$(GamePath)\BepInEx\core\BepInEx.dll</HintPath>
+            <SpecificVersion>false</SpecificVersion>
+        </Reference>
+
+        <Reference Include="com.rlabrecque.steamworks.net">
+            <HintPath>..\..\Dependencies\publicized_assemblies\com.rlabrecque.steamworks.net_publicized.dll</HintPath>
+        </Reference>
+
+        <Reference Include="Groups">
+            <HintPath>..\..\Dependencies\libs\GroupsAPI.dll</HintPath>
+        </Reference>
+
+        <Reference Include="ItemManager">
+            <HintPath>..\..\Dependencies\libs\ItemManager.dll</HintPath>
+        </Reference>
+
+        <Reference Include="Jewelcrafting">
+            <HintPath>..\..\Dependencies\libs\JewelcraftingAPI.dll</HintPath>
+        </Reference>
+
+        <Reference Include="LocalizationManager">
+            <HintPath>..\..\Dependencies\libs\LocalizationManager.dll</HintPath>
+        </Reference>
+
+        <Reference Include="Mono.Cecil">
+            <HintPath>$(GamePath)\BepInEx\core\Mono.Cecil.dll</HintPath>
+        </Reference>
+
+        <Reference Include="MonoMod.Utils">
+            <HintPath>$(GamePath)\BepInEx\core\MonoMod.Utils.dll</HintPath>
+        </Reference>
+
+        <Reference Include="ServerSync">
+            <HintPath>..\..\Dependencies\libs\ServerSync.dll</HintPath>
+        </Reference>
+
+        <Reference Include="System" />
+        <Reference Include="System.Core" />
+        <Reference Include="System.Data" />
+        <Reference Include="System.Xml" />
+
+        <Reference Include="Unity.TextMeshPro">
+            <HintPath>$(GamePath)\valheim_Data\Managed\Unity.TextMeshPro.dll</HintPath>
+        </Reference>
+
+        <Reference Include="UnityEngine">
+            <HintPath>$(GamePath)\valheim_Data\Managed\UnityEngine.dll</HintPath>
+        </Reference>
+
+        <Reference Include="UnityEngine.AssetBundleModule">
+            <HintPath>$(GamePath)\valheim_Data\Managed\UnityEngine.AssetBundleModule.dll</HintPath>
+        </Reference>
+
+        <Reference Include="UnityEngine.CoreModule">
+            <HintPath>$(GamePath)\valheim_Data\Managed\UnityEngine.CoreModule.dll</HintPath>
+        </Reference>
+
+        <Reference Include="UnityEngine.ImageConversionModule">
+            <HintPath>$(GamePath)\valheim_Data\Managed\UnityEngine.ImageConversionModuleOld.dll</HintPath>
+        </Reference>
+
+        <Reference Include="UnityEngine.IMGUIModule">
+            <HintPath>$(GamePath)\valheim_Data\Managed\UnityEngine.IMGUIModule.dll</HintPath>
+        </Reference>
+        <Reference Include="UnityEngine.InputLegacyModule">
+            <HintPath>$(GamePath)\valheim_Data\Managed\UnityEngine.InputLegacyModule.dll</HintPath>
+        </Reference>
+
+        <Reference Include="UnityEngine.LocalizationModule">
+            <HintPath>$(GamePath)\valheim_Data\Managed\UnityEngine.LocalizationModule.dll</HintPath>
+        </Reference>
+
+        <Reference Include="UnityEngine.PhysicsModule">
+            <HintPath>$(GamePath)\valheim_Data\Managed\UnityEngine.PhysicsModule.dll</HintPath>
+        </Reference>
+
+        <Reference Include="UnityEngine.TextRenderingModule">
+            <HintPath>$(GamePath)\valheim_Data\Managed\UnityEngine.TextRenderingModule.dll</HintPath>
+        </Reference>
+
+        <Reference Include="UnityEngine.UI">
+            <HintPath>$(GamePath)\valheim_Data\Managed\UnityEngine.UI.dll</HintPath>
+        </Reference>
+
+        <Reference Include="UnityEngine.UIModule">
+            <HintPath>$(GamePath)\valheim_Data\Managed\UnityEngine.UIModule.dll</HintPath>
+        </Reference>
+
+        <Reference Include="YamlDotNet, Version=16.0.0.0, Culture=neutral, PublicKeyToken=ec19458f3c15af5e, processorArchitecture=MSIL">
+            <HintPath>..\packages\YamlDotNet.16.3.0\lib\net47\YamlDotNet.dll</HintPath>
+        </Reference>
+
+    </ItemGroup>
+
+
+    <!-- ========================================================= -->
+    <!-- Source files                                              -->
+    <!-- ========================================================= -->
+
+    <ItemGroup>
+
+        <Compile Include="buffs\BuffEffects.cs" />
+        <Compile Include="buffs\FireRangeOnAwake.cs" />
+        <Compile Include="buffs\RestTogether.cs" />
+
+        <Compile Include="ComfortTweaks.cs" />
+        <Compile Include="ConfigurationManagerAttributes.cs" />
+        <Compile Include="OtherMods.cs" />
+
+        <Compile Include="gems\Acceleration.cs" />
+        <Compile Include="gems\GemEffects.cs" />
+        <Compile Include="gems\Invigorated.cs" />
+        <Compile Include="gems\Nourishing.cs" />
+        <Compile Include="gems\Overexertion.cs" />
+        <Compile Include="gems\Refreshed_Mind.cs" />
+        <Compile Include="gems\Relaxed.cs" />
+        <Compile Include="gems\Restless_Legs.cs" />
+        <Compile Include="gems\Secret_Pocket.cs" />
+
+        <Compile Include="gems\Jewelry\JewelryEffects.cs" />
+
+        <Compile Include="potions\PotionEffects.cs" />
+        <Compile Include="potions\RestedPotions.cs" />
+        <Compile Include="potions\RecipeGuard.cs" />
+        <Compile Include="potions\ItemManagerTrim.cs" />
+
+        <Compile Include="Properties\AssemblyInfo.cs" />
+        <Compile Include="ui\ComfortHeatmap.cs" />
+        <Compile Include="ui\ComfortHighlight.cs" />
+        <Compile Include="ui\ComfortPreview.cs" />
+        <Compile Include="ui\KeymasterBridge.cs" />
+        <Compile Include="ui\QuietFrame.cs" />
+        <Compile Include="ui\LocalizerCache.cs" />
+        <Compile Include="ui\ComfortPanel.cs" />
+
+    </ItemGroup>
+
+
+    <!-- ========================================================= -->
+    <!-- Project files                                             -->
+    <!-- ========================================================= -->
+
+    <ItemGroup>
+        <None Include="app.config" />
+        <None Include="packages.config" />
+    </ItemGroup>
+
+
+    <!-- ========================================================= -->
+    <!-- Embedded resources / dependencies                         -->
+    <!-- ========================================================= -->
+
+    <ItemGroup>
+
+        <EmbeddedResource Include="assets\ctweaks">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </EmbeddedResource>
+
+        <EmbeddedResource Include="icons\restTogether.png">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </EmbeddedResource>
+
+
+        <!-- Libraries which ILRepack merges into ComfortTweaks -->
+
+        <Content Include="..\..\Dependencies\libs\AnimationSpeedManager.dll">
+            <Link>libs\AnimationSpeedManager.dll</Link>
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </Content>
+
+        <Content Include="..\..\Dependencies\libs\GroupsAPI.dll">
+            <Link>libs\GroupsAPI.dll</Link>
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </Content>
+
+        <Content Include="..\..\Dependencies\libs\ItemManager.dll">
+            <Link>libs\ItemManager.dll</Link>
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </Content>
+
+        <Content Include="..\..\Dependencies\libs\JewelcraftingAPI.dll">
+            <Link>libs\JewelcraftingAPI.dll</Link>
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </Content>
+
+        <Content Include="..\..\Dependencies\libs\LocalizationManager.dll">
+            <Link>libs\LocalizationManager.dll</Link>
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </Content>
+
+        <Content Include="..\..\Dependencies\libs\ServerSync.dll">
+            <Link>libs\ServerSync.dll</Link>
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </Content>
+
+
+        <!-- Package / project files -->
+
+        <Content Include="CHANGELOG.md" />
+        <Content Include="ILRepack.targets" />
+        <Content Include="manifest.json" />
+        <Content Include="README.md" />
+
+
+        <!-- Translations -->
+
+        <EmbeddedResource Include="translations\English.yml" />
+        <EmbeddedResource Include="translations\German.yml" />
+        <EmbeddedResource Include="translations\Ukrainian.yml" />
+
+
+    </ItemGroup>
+
+
+    <!-- ========================================================= -->
+    <!-- Standard C# build                                        -->
+    <!-- ========================================================= -->
+
+    <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+
+
+    <!-- ========================================================= -->
+    <!-- ILRepack package                                          -->
+    <!--                                                          -->
+    <!-- The package automatically loads ILRepack.targets from     -->
+    <!-- this project directory.                                   -->
+    <!-- ========================================================= -->
+
+    <Import Project="..\packages\ILRepack.Lib.MSBuild.Task.2.0.40\build\ILRepack.Lib.MSBuild.Task.targets"
+            Condition="Exists('..\packages\ILRepack.Lib.MSBuild.Task.2.0.40\build\ILRepack.Lib.MSBuild.Task.targets')" />
+
+
+    <!-- ========================================================= -->
+    <!-- DEBUG                                                     -->
+    <!--                                                          -->
+    <!-- Build -> ILRepacker -> Valheim - dev                      -->
+    <!-- ========================================================= -->
+
+    <Target Name="CopyDebugToDevGame"
+            AfterTargets="ILRepacker"
+            Condition="'$(Configuration)' == 'Debug'">
+
+        <Message
+                Importance="high"
+                Text="DEBUG: Copying $(TargetPath) to development Valheim..." />
+
+        <Copy
+                SourceFiles="$(TargetPath)"
+                DestinationFolder="$(GamePath) - dev\BepInEx\plugins\ComfortTweaks"
+                SkipUnchangedFiles="true" />
+
+        <!-- The mod now lives in its own folder; remove an old flat copy so it doesn't load twice. -->
+        <Delete Files="$(GamePath) - dev\BepInEx\plugins\ComfortTweaks.dll" />
+
+    </Target>
+
+
+    <!-- ========================================================= -->
+    <!-- RELEASE                                                   -->
+    <!--                                                          -->
+    <!-- Build -> ILRepacker -> normal Valheim                     -->
+    <!-- ========================================================= -->
+
+    <Target Name="CopyReleaseToGame"
+            AfterTargets="ILRepacker"
+            Condition="'$(Configuration)' == 'Release'">
+
+        <Message
+                Importance="high"
+                Text="RELEASE: Copying $(TargetPath) to Valheim..." />
+
+        <Copy
+                SourceFiles="$(TargetPath)"
+                DestinationFolder="$(GamePath)\BepInEx\plugins\ComfortTweaks"
+                SkipUnchangedFiles="true" />
+
+        <Delete Files="$(GamePath)\BepInEx\plugins\ComfortTweaks.dll" />
+
+    </Target>
+
+
+    <!-- ========================================================= -->
+    <!-- RELEASE package                                           -->
+    <!--                                                          -->
+    <!-- Runs after the Release DLL has been copied to Valheim.    -->
+    <!-- ========================================================= -->
+
+    <Target Name="CreateReleasePackage"
+            AfterTargets="CopyReleaseToGame"
+            Condition="'$(Configuration)' == 'Release'">
+
+        <PropertyGroup>
+            <PackageDirectory>$(TargetDir)Zip</PackageDirectory>
+            <PackageFile>$(ProjectDir)..\ctweaks.zip</PackageFile>
+        </PropertyGroup>
+
+
+        <ItemGroup>
+
+            <PackageFiles Include="$(TargetPath)" />
+
+            <PackageFiles Include="$(ProjectDir)CHANGELOG.md" />
+            <PackageFiles Include="$(ProjectDir)README.md" />
+            <PackageFiles Include="$(ProjectDir)manifest.json" />
+
+            <PackageFiles Include="$(ProjectDir)..\icon.png" />
+
+        </ItemGroup>
+
+
+        <Message
+                Importance="high"
+                Text="RELEASE: Creating package $(PackageFile)..." />
+
+
+        <!-- Remove contents left by previous package builds -->
+
+        <RemoveDir
+                Directories="$(PackageDirectory)"
+                Condition="Exists('$(PackageDirectory)')" />
+
+
+        <MakeDir Directories="$(PackageDirectory)" />
+
+
+        <!-- Collect package contents -->
+
+        <Copy
+                SourceFiles="@(PackageFiles)"
+                DestinationFolder="$(PackageDirectory)"
+                SkipUnchangedFiles="false" />
+
+
+        <!-- Build ctweaks.zip -->
+
+        <ZipDirectory
+                SourceDirectory="$(PackageDirectory)"
+                DestinationFile="$(PackageFile)"
+                Overwrite="true" />
+
+    </Target>
+
+
+    <!-- ========================================================= -->
+    <!-- Verify ILRepack NuGet package exists                      -->
+    <!-- ========================================================= -->
+
+    <Target Name="EnsureNuGetPackageBuildImports"
+            BeforeTargets="PrepareForBuild">
+
+        <PropertyGroup>
+            <ErrorText>
+                This project references NuGet package(s) that are missing on this computer.
+                Enable NuGet Package Restore to download them.
+                The missing file is {0}.
+            </ErrorText>
+        </PropertyGroup>
+
+        <Error
+                Condition="!Exists('..\packages\ILRepack.Lib.MSBuild.Task.2.0.40\build\ILRepack.Lib.MSBuild.Task.targets')"
+                Text="$([System.String]::Format('$(ErrorText)', '..\packages\ILRepack.Lib.MSBuild.Task.2.0.40\build\ILRepack.Lib.MSBuild.Task.targets'))" />
+
+    </Target>
+
+</Project>
