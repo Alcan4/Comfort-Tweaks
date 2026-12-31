@@ -10,7 +10,7 @@
 
 ![While you hold a piece you see how much comfort it adds here, such as a wolf rug with +2.](https://raw.githubusercontent.com/Alcan4/Comfort-Tweaks/main/docs/pictures/preview.jpg)
 
-![Three potions from the cauldron make you Rested as a home with that much comfort would: Campfire in a Bottle like comfort 1, Bonfire like comfort 6 and Livingroom like comfort 11. Set their crafting station to Disabled if you don't want them.](https://raw.githubusercontent.com/Alcan4/Comfort-Tweaks/main/docs/pictures/potions.jpg)
+![Three potions from the cauldron make you Rested as a home with that much comfort would: Campfire in a Bottle like comfort 1, Bonfire like comfort 6 and Livingroom like comfort 11. How long that lasts depends on your settings. Set their crafting station to Disabled if you don't want them.](https://raw.githubusercontent.com/Alcan4/Comfort-Tweaks/main/docs/pictures/potions.jpg)
 
 ![Settings with their defaults: comfort range 10 m, 20 s of resting, Rested for at least 8 minutes and 1 more per comfort level, experience, regeneration, damage, run speed, carry weight and the warning before Rested ends. Also the comfort of every piece, comfort without a roof, travelling, and seasonal pieces all year.](https://raw.githubusercontent.com/Alcan4/Comfort-Tweaks/main/docs/pictures/settings.jpg)
 
